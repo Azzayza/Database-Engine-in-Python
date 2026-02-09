@@ -2,6 +2,7 @@ import csv
 from CloumnModule import Column
 from RowModule import Row
 from collections import defaultdict
+from IteratorModule import Iterator
 
 
 class Table:
@@ -36,5 +37,18 @@ class Table:
             col = Column(key, value)
             csv_col.append(col)
         self.columns = csv_col
+
+    def __len__(self):
+        return len(self.rows)
+
+    def __eq__(self, other):
+        return len(self.rows) == len(other.rows)
+
+    def __getitem__(self, item):
+        return self.columns[item]
+
+    def __iter__(self):
+        return Iterator(self.rows)
+
 
 
