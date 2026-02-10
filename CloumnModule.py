@@ -12,3 +12,12 @@ class Column:
 
     def __iter__(self):
         return Iterator(self.items)
+
+    def _format_coordinates(self):
+        string = f"{self.title}\n--------"
+        for item in self.items:
+            string += f"\n{item}"
+        return string
+
+    def __str__(self):
+        return self._format_coordinates()

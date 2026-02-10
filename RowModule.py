@@ -11,3 +11,12 @@ class Row:
 
     def __iter__(self):
         return Iterator(self.items)
+
+    def _format_coordinates(self):
+        string = ""
+        for item in self.items:
+            string += f"{item} | "
+        return string
+
+    def __str__(self):
+        return self._format_coordinates()
